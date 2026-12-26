@@ -564,3 +564,68 @@ function update() {
   if (state !== "playing") return;
   updateRocks();
 }
+
+// Phase 18: drawing the background
+function roundBox(x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+function drawBackground() {
+  var g = ctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, "#080c1c");
+  g.addColorStop(1, "#1a2350");
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+
+  var big = Math.max(W, H);
+
+  var n1 = ctx.createRadialGradient(W * 0.2, H * 0.27, 10, W * 0.2, H * 0.27, big * 0.32);
+  n1.addColorStop(0, "rgba(120, 80, 220, 0.30)");
+  n1.addColorStop(1, "rgba(120, 80, 220, 0)");
+  ctx.fillStyle = n1;
+  ctx.fillRect(0, 0, W, H);
+
+  var n2 = ctx.createRadialGradient(W * 0.8, H * 0.72, 10, W * 0.8, H * 0.72, big * 0.34);
+  n2.addColorStop(0, "rgba(40, 170, 200, 0.24)");
+  n2.addColorStop(1, "rgba(40, 170, 200, 0)");
+  ctx.fillStyle = n2;
+  ctx.fillRect(0, 0, W, H);
+
+  // a big planet with a ring in the corner
+  var pr = Math.max(90, H * 0.2);
+  var px = W * 0.1;
+  var py = H * 1.0;
+  var pg = ctx.createRadialGradient(px - pr * 0.3, py - pr * 0.4, pr * 0.1, px, py, pr);
+  pg.addColorStop(0, "#5a4aa8");
+  pg.addColorStop(1, "#14183c");
+  ctx.fillStyle = pg;
+  ctx.beginPath();
+  ctx.arc(px, py, pr, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.save();
+  ctx.translate(px, py);
+  ctx.rotate(-0.3);
+  ctx.strokeStyle = "rgba(111, 211, 232, 0.28)";
+  ctx.lineWidth = 6;
+  ctx.beginPath();
+  ctx.ellipse(0, 0, pr * 1.5, pr * 0.32, 0, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.restore();
+
+  // twinkling stars
+  ctx.fillStyle = "#e6ecf8";
+  for (var t = 0; t < stars.length; t++) {
+    ctx.globalAlpha = 0.45 + 0.4 * Math.sin(tick * 0.05 + stars[t].phase);
+    ctx.beginPath();
+    ctx.arc(stars[t].fx * W, stars[t].fy * H, stars[t].size, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+}
+
