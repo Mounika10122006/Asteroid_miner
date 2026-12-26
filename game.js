@@ -1129,3 +1129,12 @@ function loop() {
 
 showMenu();
 loop();
+
+/*
+  Asteroid Miner
+  Team T152, GameHub
+  A 2D space mining game made with HTML5 Canvas.
+
+  Controls: arrow keys or A, D, W to fly, or drag with mouse or finger.
+  P pauses, S toggles sound, F toggles full screen.
+*/
