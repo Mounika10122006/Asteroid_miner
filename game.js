@@ -802,3 +802,70 @@ function drawShip() {
   }
 }
 
+// Phase 21: drawing comets and power-ups
+function drawComets() {
+  for (var c = 0; c < comets.length; c++) {
+    var cm = comets[c];
+    if (cm.warn > 0) {                 // flashing warning at the screen edge
+      var wx = Math.max(16, Math.min(W - 16, cm.x));
+      var wy = Math.max(84, Math.min(H - 16, cm.y));
+      if (Math.floor(cm.warn / 8) % 2 === 0) {
+        ctx.fillStyle = "#ff5d73";
+        ctx.beginPath();
+        ctx.arc(wx, wy, 13, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 18px Arial";
+        ctx.textAlign = "center";
+        ctx.fillText("!", wx, wy + 6);
+      }
+    } else {                           // the comet and its tail
+      var len = Math.sqrt(cm.vx * cm.vx + cm.vy * cm.vy);
+      var tx = cm.x - (cm.vx / len) * 70;
+      var ty = cm.y - (cm.vy / len) * 70;
+      var tg = ctx.createLinearGradient(cm.x, cm.y, tx, ty);
+      tg.addColorStop(0, "rgba(255, 122, 47, 0.9)");
+      tg.addColorStop(1, "rgba(255, 122, 47, 0)");
+      ctx.strokeStyle = tg;
+      ctx.lineWidth = 10;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(cm.x, cm.y);
+      ctx.lineTo(tx, ty);
+      ctx.stroke();
+      ctx.lineCap = "butt";
+      ctx.shadowColor = "#ff7a2f";
+      ctx.shadowBlur = 16;
+      ctx.fillStyle = "#ffd166";
+      ctx.beginPath();
+      ctx.arc(cm.x, cm.y, 8, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+    }
+  }
+}
+
+function drawPowerups() {
+  for (var q = 0; q < powerups.length; q++) {
+    var pu = powerups[q];
+    var col = pu.type === "shield" ? "#6fd3e8" : "#f2b441";
+    ctx.save();
+    ctx.translate(pu.x, pu.y);
+    ctx.shadowColor = col;
+    ctx.shadowBlur = 16;
+    ctx.fillStyle = "#141b3a";
+    ctx.strokeStyle = col;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(0, 0, 15 + Math.sin(tick * 0.1) * 1.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = col;
+    ctx.font = "bold 16px Arial";
+    ctx.textAlign = "center";
+    ctx.fillText(pu.type === "shield" ? "S" : "M", 0, 6);
+    ctx.restore();
+  }
+}
+
