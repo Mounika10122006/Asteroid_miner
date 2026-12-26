@@ -131,3 +131,68 @@ function makeRock(type) {
 
 // wider windows get more rocks
 function crowd() { return Math.max(1, W / 600); }
+
+// Phase 7: starting levels, menu, pause
+function startLevel() {
+  var L = levels[level];
+  var k = crowd();
+  ship.x = W / 2;
+  ship.y = H - 100;
+  tilt = 0;
+  ore = 0;
+  score = scoreBase;
+  lives = 3;
+  invincible = 0;
+  combo = 0;
+  comboTimer = 0;
+  shieldOn = false;
+  magnetTimer = 0;
+  powerups = [];
+  puTimer = 300;
+  comets = [];
+  cometTimer = 200;
+  banner = 150;
+  state = "playing";
+  rocks = [];
+  particles = [];
+  floaters = [];
+  for (var i = 0; i < Math.round(L.hazards * k); i++) { rocks.push(makeRock("hazard")); }
+  for (var j = 0; j < Math.round(L.ores * k); j++) { rocks.push(makeRock("ore")); }
+}
+
+function showMenu() {
+  state = "menu";
+  level = 0;
+  particles = [];
+  floaters = [];
+  comets = [];
+  powerups = [];
+  rocks = [];
+  var k = crowd();
+  for (var i = 0; i < Math.round(4 * k); i++) { rocks.push(makeRock("hazard")); }
+  for (var j = 0; j < Math.round(3 * k); j++) { rocks.push(makeRock("ore")); }
+}
+
+function goToLevel(n) {
+  level = n;
+  scoreBase = 0;
+  startLevel();
+}
+
+function continueGame() {
+  if (state === "won") {
+    if (level < levels.length - 1) {
+      level = level + 1;
+      scoreBase = score;
+    } else {
+      level = 0;
+      scoreBase = 0;
+    }
+  }
+  startLevel();
+}
+
+function togglePause() {
+  if (state === "playing") { state = "paused"; pointer = null; }
+  else if (state === "paused") { state = "playing"; }
+}
