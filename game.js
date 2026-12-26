@@ -684,3 +684,121 @@ function drawRock(r) {
   ctx.restore();
 }
 
+// Phase 20: drawing the rocket (big on the menu, small as your ship)
+function drawRocket(x, y, size, lean, flame) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(size, size);
+  ctx.rotate(lean);
+
+  // flame
+  ctx.fillStyle = "#ff7a2f";
+  ctx.beginPath();
+  ctx.moveTo(-12, 42);
+  ctx.quadraticCurveTo(0, 42 + flame * 1.3, 12, 42);
+  ctx.closePath();
+  ctx.fill();
+  ctx.fillStyle = "#ffd166";
+  ctx.beginPath();
+  ctx.moveTo(-6, 42);
+  ctx.quadraticCurveTo(0, 42 + flame * 0.8, 6, 42);
+  ctx.closePath();
+  ctx.fill();
+
+  // side fins
+  ctx.fillStyle = "#ff5d73";
+  ctx.beginPath();
+  ctx.moveTo(-20, 8);
+  ctx.lineTo(-38, 46);
+  ctx.lineTo(-18, 38);
+  ctx.closePath();
+  ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(20, 8);
+  ctx.lineTo(38, 46);
+  ctx.lineTo(18, 38);
+  ctx.closePath();
+  ctx.fill();
+
+  // body
+  ctx.shadowColor = "#6fd3e8";
+  ctx.shadowBlur = 20;
+  ctx.fillStyle = "#e6ecf8";
+  ctx.beginPath();
+  ctx.moveTo(0, -70);
+  ctx.quadraticCurveTo(30, -34, 22, 42);
+  ctx.lineTo(-22, 42);
+  ctx.quadraticCurveTo(-30, -34, 0, -70);
+  ctx.closePath();
+  ctx.fill();
+  ctx.shadowBlur = 0;
+
+  // shade on the right side
+  ctx.fillStyle = "rgba(111, 140, 200, 0.35)";
+  ctx.beginPath();
+  ctx.moveTo(6, -66);
+  ctx.quadraticCurveTo(30, -34, 22, 42);
+  ctx.lineTo(8, 42);
+  ctx.quadraticCurveTo(14, -30, 6, -66);
+  ctx.closePath();
+  ctx.fill();
+
+  // red nose cone
+  ctx.fillStyle = "#ff5d73";
+  ctx.beginPath();
+  ctx.moveTo(0, -70);
+  ctx.quadraticCurveTo(15, -52, 18, -40);
+  ctx.lineTo(-18, -40);
+  ctx.quadraticCurveTo(-15, -52, 0, -70);
+  ctx.closePath();
+  ctx.fill();
+
+  // gold stripe
+  ctx.fillStyle = "#f2b441";
+  ctx.fillRect(-22, 26, 44, 7);
+
+  // window
+  ctx.fillStyle = "#2a3566";
+  ctx.beginPath();
+  ctx.arc(0, -10, 13, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = "#6fd3e8";
+  ctx.beginPath();
+  ctx.arc(0, -10, 9.5, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = "rgba(255, 255, 255, 0.7)";
+  ctx.beginPath();
+  ctx.arc(-3, -13, 3, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.restore();
+}
+
+function drawShip() {
+  var flame = moving ? 22 + Math.random() * 14 : 8 + Math.random() * 5;
+  drawRocket(ship.x, ship.y + 4, 0.3, tilt, flame);
+
+  if (shieldOn) {                      // blue bubble
+    ctx.save();
+    ctx.globalAlpha = 0.5 + 0.2 * Math.sin(tick * 0.2);
+    ctx.strokeStyle = "#6fd3e8";
+    ctx.fillStyle = "rgba(111, 211, 232, 0.15)";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(ship.x, ship.y, 26, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+  }
+  if (magnetTimer > 0) {               // golden pulse ring
+    ctx.save();
+    ctx.strokeStyle = "#f2b441";
+    ctx.lineWidth = 2;
+    ctx.globalAlpha = 0.5 - (tick % 30) / 60;
+    ctx.beginPath();
+    ctx.arc(ship.x, ship.y, 34 + (tick % 30), 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+  }
+}
+
