@@ -976,3 +976,48 @@ function drawHud() {
   }
 }
 
+// Phase 23: level banner and button drawing
+function drawBanner() {
+  if (banner <= 0 || state !== "playing") return;
+  var a = Math.min(1, banner / 40);
+  ctx.save();
+  ctx.globalAlpha = a;
+  ctx.textAlign = "center";
+  ctx.shadowColor = "#f2b441";
+  ctx.shadowBlur = 20;
+  ctx.fillStyle = "#f2b441";
+  ctx.font = "bold 44px Arial";
+  ctx.fillText("LEVEL " + (level + 1), W / 2, H * 0.4);
+  ctx.shadowBlur = 0;
+  ctx.fillStyle = "#e6ecf8";
+  ctx.font = "18px Arial";
+  ctx.fillText(levels[level].name, W / 2, H * 0.4 + 32);
+  ctx.fillStyle = "#9aa7c7";
+  ctx.font = "14px Arial";
+  ctx.fillText("Mine " + levels[level].target + " ore", W / 2, H * 0.4 + 58);
+  ctx.restore();
+}
+
+function drawButtons() {
+  var list = getButtons();
+  for (var i = 0; i < list.length; i++) {
+    var b = list[i];
+    roundBox(b.x, b.y, b.w, b.h, 12);
+    if (b.primary) {
+      ctx.fillStyle = "#f2b441";
+      ctx.fill();
+      ctx.fillStyle = "#1a1405";
+    } else {
+      ctx.fillStyle = "#141b3a";
+      ctx.fill();
+      ctx.strokeStyle = "#6fd3e8";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.fillStyle = "#6fd3e8";
+    }
+    ctx.textAlign = "center";
+    ctx.font = "bold " + (b.primary ? 20 : 16) + "px Arial";
+    ctx.fillText(b.label, b.x + b.w / 2, b.y + b.h / 2 + 7);
+  }
+}
+
