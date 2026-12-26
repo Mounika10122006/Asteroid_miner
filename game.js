@@ -107,3 +107,27 @@ function sfxWin() {
   setTimeout(function () { beep(784, 0.3, "triangle", 0.06); }, 300);
 }
 
+// Phase 6: making asteroids
+function makeRock(type) {
+  var sp = levels[level].rockSpeed;
+  var gold = (type === "ore" && Math.random() < 0.12);
+  var radius;
+  if (type === "ore") { radius = gold ? 19 + Math.random() * 3 : 12 + Math.random() * 6; }
+  else { radius = 14 + Math.random() * 14; }
+  return {
+    type: type,
+    gold: gold,
+    x: Math.random() * W,
+    y: 90 + Math.random() * (H * 0.45),
+    vx: (Math.random() - 0.5) * 2 * sp,
+    vy: (Math.random() - 0.5) * 2 * sp,
+    radius: radius,
+    angle: Math.random() * 6.28,
+    spin: (Math.random() - 0.5) * 0.04,
+    cx: (Math.random() - 0.5) * radius * 0.8,
+    cy: (Math.random() - 0.5) * radius * 0.8
+  };
+}
+
+// wider windows get more rocks
+function crowd() { return Math.max(1, W / 600); }
