@@ -342,3 +342,38 @@ document.addEventListener("visibilitychange", function () {
   if (document.hidden && state === "playing") { togglePause(); }
 });
 
+// Phase 13: mouse and touch controls
+function toCanvas(e) {
+  var box = canvas.getBoundingClientRect();
+  return {
+    x: (e.clientX - box.left) / scale,
+    y: (e.clientY - box.top) / scale
+  };
+}
+
+canvas.addEventListener("pointerdown", function (e) {
+  var p = toCanvas(e);
+  if (state !== "playing") {
+    var list = getButtons();
+    for (var i = 0; i < list.length; i++) {
+      var b = list[i];
+      if (p.x >= b.x && p.x <= b.x + b.w && p.y >= b.y && p.y <= b.y + b.h) {
+        b.action();
+        return;
+      }
+    }
+    return;
+  }
+  // the little pause button in the top right corner
+  if (p.x >= W - 40 && p.y <= 30) { togglePause(); return; }
+  pointer = p;
+});
+
+canvas.addEventListener("pointermove", function (e) {
+  if (e.buttons > 0 && state === "playing") { pointer = toCanvas(e); }
+});
+
+document.addEventListener("pointerup", function () {
+  pointer = null;
+});
+
