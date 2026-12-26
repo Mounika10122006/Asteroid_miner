@@ -629,3 +629,58 @@ function drawBackground() {
   ctx.globalAlpha = 1;
 }
 
+// Phase 19: drawing asteroids
+function drawRock(r) {
+  ctx.save();
+  ctx.translate(r.x, r.y);
+  ctx.rotate(r.angle);
+
+  if (r.type === "ore") {
+    var col = r.gold ? "#ffe9a8" : "#f2b441";
+    ctx.shadowColor = r.gold ? "#ffffff" : "#f2b441";
+    ctx.shadowBlur = r.gold ? 26 : 18;
+    ctx.fillStyle = col;
+    ctx.beginPath();
+    ctx.arc(0, 0, r.radius, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.strokeStyle = "#fff3cf";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.fillStyle = "#fff3cf";
+    ctx.fillRect(-r.radius * 0.45, -r.radius * 0.45, 4, 4);
+    ctx.fillRect(r.radius * 0.2, r.radius * 0.1, 3, 3);
+    if (r.gold) {                       // star on the golden ore
+      ctx.fillStyle = "#c98a12";
+      ctx.beginPath();
+      for (var i = 0; i < 10; i++) {
+        var rad = (i % 2 === 0) ? r.radius * 0.55 : r.radius * 0.25;
+        var a = i * Math.PI / 5 - Math.PI / 2;
+        if (i === 0) ctx.moveTo(Math.cos(a) * rad, Math.sin(a) * rad);
+        else ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
+      }
+      ctx.closePath();
+      ctx.fill();
+    }
+  } else {
+    var rg = ctx.createRadialGradient(-r.radius * 0.3, -r.radius * 0.3, 2, 0, 0, r.radius);
+    rg.addColorStop(0, "#6a7596");
+    rg.addColorStop(1, "#343c58");
+    ctx.fillStyle = rg;
+    ctx.beginPath();
+    ctx.arc(0, 0, r.radius, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = "#ff5d73";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.fillStyle = "#262d46";
+    ctx.beginPath();
+    ctx.arc(r.cx, r.cy, r.radius * 0.3, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(-r.cx * 0.6, r.cy * 0.5 + 4, r.radius * 0.18, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
