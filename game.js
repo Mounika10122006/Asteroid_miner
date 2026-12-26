@@ -1120,3 +1120,12 @@ function draw() {
   }
 }
 
+// Phase 26: the game loop and start
+function loop() {
+  update();
+  draw();
+  requestAnimationFrame(loop);
+}
+
+showMenu();
+loop();
