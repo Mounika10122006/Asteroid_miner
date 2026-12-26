@@ -510,3 +510,57 @@ function updateComets() {
     if (state !== "playing") return;
   }
 }
+
+// Phase 17: rock collisions and the main update
+function updateRocks() {
+  for (var k = 0; k < rocks.length; k++) {
+    var r = rocks[k];
+
+    // the magnet pulls ore toward the rocket
+    if (magnetTimer > 0 && r.type === "ore") {
+      var mx = ship.x - r.x;
+      var my = ship.y - r.y;
+      var md = Math.sqrt(mx * mx + my * my);
+      if (md < 160 && md > 1) {
+        r.x = r.x + (mx / md) * 2.4;
+        r.y = r.y + (my / md) * 2.4;
+      }
+    }
+
+    moveRock(r);
+
+    var dx = r.x - ship.x;
+    var dy = r.y - ship.y;
+    var distance = Math.sqrt(dx * dx + dy * dy);
+
+    if (distance < r.radius + 10) {
+      if (r.type === "ore") {
+        collectOre(r, k);
+      } else {
+        takeHit();
+      }
+      if (state !== "playing") return;
+    }
+  }
+}
+
+function update() {
+  tick = tick + 1;
+  if (state === "paused") return;
+
+  updateEffects();
+
+  // on the menu and end screens the rocks just drift
+  if (state !== "playing") {
+    for (var m = 0; m < rocks.length; m++) { moveRock(rocks[m]); }
+    return;
+  }
+
+  if (banner > 0) banner = banner - 1;
+
+  updateShip();
+  updatePowerups();
+  updateComets();
+  if (state !== "playing") return;
+  updateRocks();
+}
