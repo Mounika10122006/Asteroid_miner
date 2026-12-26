@@ -1082,3 +1082,41 @@ function drawEndCard(title, color, line1, line2) {
   drawButtons();
 }
 
+// Phase 25: putting all the drawing together
+function draw() {
+  ctx.clearRect(0, 0, W, H);
+
+  ctx.save();
+  if (shake > 0) {
+    ctx.translate((Math.random() - 0.5) * shake * 0.8, (Math.random() - 0.5) * shake * 0.8);
+  }
+  drawBackground();
+  for (var k = 0; k < rocks.length; k++) { drawRock(rocks[k]); }
+  drawPowerups();
+  drawComets();
+  if (state !== "menu" && invincible % 10 < 5) { drawShip(); }
+  drawParticles();
+  ctx.restore();
+
+  if (state === "menu") {
+    drawMenu();
+    return;
+  }
+
+  drawHud();
+  drawBanner();
+
+  var lastLevel = (level === levels.length - 1);
+  var info1 = "Score: " + score;
+  var info2 = "Best: " + best;
+  if (state === "paused") {
+    drawEndCard("Paused", "#6fd3e8", info1, "Press P to resume");
+  } else if (state === "lost") {
+    drawEndCard("Hull breached", "#ff5d73", info1, info2);
+  } else if (state === "won" && lastLevel) {
+    drawEndCard("Mission complete!", "#f2b441", info1, info2);
+  } else if (state === "won") {
+    drawEndCard("Level cleared!", "#f2b441", info1, info2);
+  }
+}
+
