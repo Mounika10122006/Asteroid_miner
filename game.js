@@ -79,3 +79,31 @@ for (var s = 0; s < 140; s++) {
     phase: Math.random() * 6
   });
 }
+
+// Phase 5: sound effects
+var soundOn = true;
+var audio = null;
+
+function beep(freq, dur, type, vol) {
+  if (!soundOn) return;
+  try {
+    if (!audio) { audio = new (window.AudioContext || window.webkitAudioContext)(); }
+    var o = audio.createOscillator();
+    var g = audio.createGain();
+    o.type = type || "sine";
+    o.frequency.value = freq;
+    g.gain.value = vol || 0.05;
+    o.connect(g);
+    g.connect(audio.destination);
+    o.start();
+    g.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + dur);
+    o.stop(audio.currentTime + dur);
+  } catch (e) {}
+}
+
+function sfxWin() {
+  beep(523, 0.15, "triangle", 0.06);
+  setTimeout(function () { beep(659, 0.15, "triangle", 0.06); }, 150);
+  setTimeout(function () { beep(784, 0.3, "triangle", 0.06); }, 300);
+}
+
