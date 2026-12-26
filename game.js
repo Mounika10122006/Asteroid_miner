@@ -1021,3 +1021,64 @@ function drawButtons() {
   }
 }
 
+// Phase 24: front page and end-of-level cards
+function drawMenu() {
+  ctx.fillStyle = "rgba(6, 10, 22, 0.35)";
+  ctx.fillRect(0, 0, W, H);
+
+  ctx.save();
+  ctx.translate(ox, oy);
+
+  ctx.textAlign = "center";
+  ctx.shadowColor = "#f2b441";
+  ctx.shadowBlur = 18;
+  ctx.fillStyle = "#f2b441";
+  ctx.font = "bold 40px Arial";
+  ctx.fillText("ASTEROID", 200, 72);
+  ctx.fillText("MINER", 200, 114);
+  ctx.shadowBlur = 0;
+
+  drawRocket(200, 235 + Math.sin(tick * 0.05) * 6, 1.15, 0.12, 30 + Math.random() * 14);
+
+  ctx.fillStyle = "#f2b441";
+  ctx.font = "bold 14px Arial";
+  ctx.fillText("Best score: " + best, 200, 512);
+  ctx.fillStyle = "#9aa7c7";
+  ctx.font = "13px Arial";
+  ctx.fillText("Mine amber ore. Dodge the grey rocks.", 200, 536);
+  ctx.fillText("Drag or arrow keys to fly.", 200, 556);
+  ctx.fillText("P pause, S sound, F fullscreen", 200, 576);
+
+  ctx.restore();
+  drawButtons();
+}
+
+function drawEndCard(title, color, line1, line2) {
+  ctx.fillStyle = "rgba(6, 10, 22, 0.78)";
+  ctx.fillRect(0, 0, W, H);
+
+  ctx.save();
+  ctx.translate(ox, oy);
+  ctx.fillStyle = "#141b3a";
+  roundBox(40, 170, 320, 270, 18);
+  ctx.fill();
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  ctx.textAlign = "center";
+  ctx.fillStyle = color;
+  ctx.font = "bold 28px Arial";
+  ctx.fillText(title, 200, 226);
+
+  ctx.fillStyle = "#e6ecf8";
+  ctx.font = "bold 17px Arial";
+  ctx.fillText(line1, 200, 264);
+  ctx.fillStyle = "#9aa7c7";
+  ctx.font = "14px Arial";
+  ctx.fillText(line2, 200, 290);
+  ctx.restore();
+
+  drawButtons();
+}
+
