@@ -258,3 +258,22 @@ function takeHit() {
     beep(80, 0.6, "sawtooth", 0.08);
   }
 }
+
+// Phase 10: spawning comets and power-ups
+function spawnComet() {
+  var side = Math.floor(Math.random() * 3);
+  var c = { warn: 70, x: 0, y: 0, vx: 0, vy: 0 };
+  if (side === 0) { c.x = -20;    c.y = 100 + Math.random() * (H - 140); c.vx = 5.5; }
+  if (side === 1) { c.x = W + 20; c.y = 100 + Math.random() * (H - 140); c.vx = -5.5; }
+  if (side === 2) { c.x = 20 + Math.random() * (W - 40); c.y = -20; c.vy = 5.5; }
+  comets.push(c);
+}
+
+function spawnPowerup() {
+  powerups.push({
+    type: Math.random() < 0.5 ? "shield" : "magnet",
+    x: 40 + Math.random() * (W - 80),
+    y: 80,
+    phase: Math.random() * 6
+  });
+}
