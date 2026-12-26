@@ -307,3 +307,38 @@ function getButtons() {
   return [];
 }
 
+// Phase 12: keyboard controls
+document.addEventListener("keydown", function (e) {
+  keys[e.key] = true;
+  if (e.key.indexOf("Arrow") === 0 || e.key === " ") { e.preventDefault(); }
+
+  if (e.key === "s" || e.key === "S") { soundOn = !soundOn; }
+  if (e.key === "f" || e.key === "F") {
+    if (document.fullscreenElement) { document.exitFullscreen(); }
+    else if (document.documentElement.requestFullscreen) { document.documentElement.requestFullscreen(); }
+  }
+
+  if (state === "menu") {
+    if (e.key === "1") { goToLevel(0); }
+    else if (e.key === "2") { goToLevel(1); }
+    else if (e.key === " " || e.key === "Enter") { goToLevel(0); }
+  } else if (state === "playing") {
+    if (e.key === "p" || e.key === "P" || e.key === "Escape") { togglePause(); }
+  } else if (state === "paused") {
+    if (e.key === "p" || e.key === "P" || e.key === "Escape" || e.key === " " || e.key === "Enter") { togglePause(); }
+    else if (e.key === "m" || e.key === "M") { showMenu(); }
+  } else if (state === "won" || state === "lost") {
+    if (e.key === " " || e.key === "Enter") { continueGame(); }
+    else if (e.key === "Escape" || e.key === "m" || e.key === "M") { showMenu(); }
+  }
+});
+
+document.addEventListener("keyup", function (e) {
+  keys[e.key] = false;
+});
+
+// pause automatically if you switch to another tab
+document.addEventListener("visibilitychange", function () {
+  if (document.hidden && state === "playing") { togglePause(); }
+});
+
