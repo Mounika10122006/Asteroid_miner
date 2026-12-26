@@ -216,3 +216,45 @@ function saveBest() {
     try { localStorage.setItem("asteroidBest", String(best)); } catch (e) {}
   }
 }
+
+// Phase 9: mining ore and taking damage
+function collectOre(r, k) {
+  combo = combo + 1;
+  comboTimer = 120;
+  var mult = Math.min(4, combo);
+  var gain = (r.gold ? 50 : 10) * mult;
+  ore = ore + gain;
+  score = score + gain;
+  saveBest();
+  burst(r.x, r.y, r.gold ? "#fff3cf" : "#f2b441", r.gold ? 24 : 14);
+  floaters.push({ x: r.x, y: r.y, text: "+" + gain, life: 45 });
+  beep(450 + mult * 120, 0.12, "triangle", 0.05);
+  rocks[k] = makeRock("ore");
+  if (ore >= levels[level].target) {
+    state = "won";
+    sfxWin();
+  }
+}
+
+function takeHit() {
+  if (invincible > 0) return;
+  combo = 0;
+  comboTimer = 0;
+  if (shieldOn) {
+    shieldOn = false;
+    invincible = 45;
+    shake = 8;
+    burst(ship.x, ship.y, "#6fd3e8", 22);
+    beep(300, 0.2, "square", 0.04);
+    return;
+  }
+  lives = lives - 1;
+  invincible = 90;
+  shake = 15;
+  burst(ship.x, ship.y, "#ff5d73", 22);
+  beep(120, 0.3, "sawtooth", 0.07);
+  if (lives <= 0) {
+    state = "lost";
+    beep(80, 0.6, "sawtooth", 0.08);
+  }
+}
