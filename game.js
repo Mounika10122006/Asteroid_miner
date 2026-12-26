@@ -411,3 +411,53 @@ function updateEffects() {
   }
 }
 
+// Phase 15: moving the rocket
+function updateShip() {
+  var oldX = ship.x;
+  moving = false;
+
+  if (keys["ArrowLeft"]  || keys["a"] || keys["A"]) { ship.x = ship.x - speed; moving = true; }
+  if (keys["ArrowRight"] || keys["d"] || keys["D"]) { ship.x = ship.x + speed; moving = true; }
+  if (keys["ArrowUp"]    || keys["w"] || keys["W"]) { ship.y = ship.y - speed; moving = true; }
+  if (keys["ArrowDown"])                            { ship.y = ship.y + speed; moving = true; }
+
+  // fly toward the finger or mouse (aim a little above it)
+  if (pointer) {
+    var tx = pointer.x - ship.x;
+    var ty = (pointer.y - 40) - ship.y;
+    var d = Math.sqrt(tx * tx + ty * ty);
+    if (d > 5) {
+      var step = Math.min(speed * 1.5, d);
+      ship.x = ship.x + (tx / d) * step;
+      ship.y = ship.y + (ty / d) * step;
+      moving = true;
+    }
+  }
+
+  if (ship.x < 14)     ship.x = 14;
+  if (ship.x > W - 14) ship.x = W - 14;
+  if (ship.y < 84)     ship.y = 84;
+  if (ship.y > H - 20) ship.y = H - 20;
+
+  // lean into turns
+  tilt = tilt + ((ship.x - oldX) * 0.08 - tilt) * 0.25;
+
+  // engine sparks
+  if (moving && tick % 2 === 0) {
+    particles.push({
+      x: ship.x + (Math.random() - 0.5) * 5, y: ship.y + 18,
+      vx: (Math.random() - 0.5) * 0.6, vy: 1.5 + Math.random(),
+      life: 18, max: 18, color: "#ff9f43", size: 2.5
+    });
+  }
+
+  if (invincible > 0) invincible = invincible - 1;
+
+  // the combo runs out if you wait too long
+  if (comboTimer > 0) {
+    comboTimer = comboTimer - 1;
+    if (comboTimer === 0) combo = 0;
+  }
+  if (magnetTimer > 0) magnetTimer = magnetTimer - 1;
+}
+
