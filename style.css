@@ -1,0 +1,15 @@
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #060a16;
+}
+
+canvas {
+  position: fixed;      
+  left: 0;
+  top: 0;
+  display: block;
+  touch-action: none;   
+}
