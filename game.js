@@ -196,3 +196,23 @@ function togglePause() {
   if (state === "playing") { state = "paused"; pointer = null; }
   else if (state === "paused") { state = "playing"; }
 }
+
+// Phase 8: sparks and saving the best score
+function burst(x, y, color, count) {
+  for (var i = 0; i < count; i++) {
+    var a = Math.random() * 6.28;
+    var v = 1 + Math.random() * 3;
+    particles.push({
+      x: x, y: y,
+      vx: Math.cos(a) * v, vy: Math.sin(a) * v,
+      life: 30, max: 30, color: color, size: 2 + Math.random() * 2
+    });
+  }
+}
+
+function saveBest() {
+  if (score > best) {
+    best = score;
+    try { localStorage.setItem("asteroidBest", String(best)); } catch (e) {}
+  }
+}
