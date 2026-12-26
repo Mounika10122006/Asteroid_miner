@@ -869,3 +869,110 @@ function drawPowerups() {
   }
 }
 
+// Phase 22: drawing sparks and the top bar (HUD)
+function drawParticles() {
+  for (var p = 0; p < particles.length; p++) {
+    var pa = particles[p];
+    ctx.globalAlpha = pa.life / pa.max;
+    ctx.fillStyle = pa.color;
+    ctx.beginPath();
+    ctx.arc(pa.x, pa.y, pa.size, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+
+  ctx.font = "bold 16px Arial";
+  ctx.textAlign = "center";
+  for (var f = 0; f < floaters.length; f++) {
+    ctx.globalAlpha = Math.min(1, floaters[f].life / 20);
+    ctx.fillStyle = "#fff3cf";
+    ctx.fillText(floaters[f].text, floaters[f].x, floaters[f].y);
+  }
+  ctx.globalAlpha = 1;
+}
+
+function drawHud() {
+  ctx.fillStyle = "rgba(11, 16, 32, 0.8)";
+  ctx.fillRect(0, 0, W, 64);
+  ctx.fillStyle = "#2a3566";
+  ctx.fillRect(0, 64, W, 1);
+
+  ctx.font = "bold 15px Arial";
+  ctx.textAlign = "left";
+  ctx.fillStyle = "#e6ecf8";
+  ctx.fillText("Level " + (level + 1) + ": " + levels[level].name, 12, 20);
+
+  // hearts
+  ctx.textAlign = "right";
+  ctx.fillStyle = "#ff5d73";
+  var hearts = "";
+  for (var h = 0; h < 3; h++) { hearts = hearts + (h < lives ? "\u2665 " : "\u2661 "); }
+  ctx.fillText(hearts, W - 44, 20);
+
+  // pause button
+  ctx.fillStyle = "#e6ecf8";
+  roundBox(W - 34, 6, 22, 20, 5);
+  ctx.globalAlpha = 0.15;
+  ctx.fill();
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = "#e6ecf8";
+  ctx.fillRect(W - 28, 11, 4, 10);
+  ctx.fillRect(W - 20, 11, 4, 10);
+
+  // ore bar
+  ctx.textAlign = "center";
+  ctx.font = "12px Arial";
+  ctx.fillStyle = "#e6ecf8";
+  ctx.fillText("Ore " + ore + " / " + levels[level].target, W / 2, 20);
+
+  var pct = Math.min(1, ore / levels[level].target);
+  ctx.fillStyle = "#2d3550";
+  roundBox(12, 29, W - 24, 9, 4);
+  ctx.fill();
+  if (pct > 0) {
+    ctx.fillStyle = "#f2b441";
+    roundBox(12, 29, (W - 24) * pct, 9, 4);
+    ctx.fill();
+  }
+
+  // score, best score and combo
+  ctx.font = "12px Arial";
+  ctx.textAlign = "left";
+  ctx.fillStyle = "#9aa7c7";
+  ctx.fillText("Score " + score, 12, 57);
+  ctx.textAlign = "right";
+  ctx.fillText("Best " + best, W - 12, 57);
+  if (combo >= 2) {
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#f2b441";
+    ctx.font = "bold " + (13 + Math.sin(tick * 0.3) * 1.5) + "px Arial";
+    ctx.fillText("COMBO x" + Math.min(4, combo), W / 2, 57);
+  }
+
+  // active power-ups under the bar
+  var px = 12;
+  if (shieldOn) {
+    ctx.fillStyle = "rgba(111, 211, 232, 0.2)";
+    roundBox(px, 72, 78, 18, 9);
+    ctx.fill();
+    ctx.fillStyle = "#6fd3e8";
+    ctx.font = "bold 11px Arial";
+    ctx.textAlign = "center";
+    ctx.fillText("SHIELD", px + 39, 85);
+    px = px + 86;
+  }
+  if (magnetTimer > 0) {
+    ctx.fillStyle = "rgba(242, 180, 65, 0.2)";
+    roundBox(px, 72, 78, 18, 9);
+    ctx.fill();
+    ctx.fillStyle = "#f2b441";
+    roundBox(px, 72, 78 * (magnetTimer / 420), 18, 9);
+    ctx.globalAlpha = 0.35;
+    ctx.fill();
+    ctx.globalAlpha = 1;
+    ctx.font = "bold 11px Arial";
+    ctx.textAlign = "center";
+    ctx.fillText("MAGNET", px + 39, 85);
+  }
+}
+
