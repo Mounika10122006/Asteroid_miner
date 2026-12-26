@@ -461,3 +461,52 @@ function updateShip() {
   if (magnetTimer > 0) magnetTimer = magnetTimer - 1;
 }
 
+// Phase 16: updating power-ups and comets
+function updatePowerups() {
+  puTimer = puTimer - 1;
+  if (puTimer <= 0) {
+    if (powerups.length === 0) spawnPowerup();
+    puTimer = 500 + Math.random() * 400;
+  }
+  for (var q = powerups.length - 1; q >= 0; q--) {
+    var pu = powerups[q];
+    pu.y = pu.y + 0.7;
+    pu.x = pu.x + Math.sin(tick * 0.04 + pu.phase) * 0.6;
+    var pdx = pu.x - ship.x;
+    var pdy = pu.y - ship.y;
+    if (Math.sqrt(pdx * pdx + pdy * pdy) < 26) {
+      if (pu.type === "shield") { shieldOn = true; }
+      else { magnetTimer = 420; }
+      burst(pu.x, pu.y, "#6fd3e8", 18);
+      floaters.push({ x: pu.x, y: pu.y, text: pu.type === "shield" ? "SHIELD!" : "MAGNET!", life: 50 });
+      beep(800, 0.2, "sine", 0.05);
+      powerups.splice(q, 1);
+    } else if (pu.y > H + 20) {
+      powerups.splice(q, 1);
+    }
+  }
+}
+
+function updateComets() {
+  if (levels[level].comets) {
+    cometTimer = cometTimer - 1;
+    if (cometTimer <= 0) {
+      spawnComet();
+      cometTimer = 150 + Math.random() * 120;
+    }
+  }
+  for (var c = comets.length - 1; c >= 0; c--) {
+    var cm = comets[c];
+    if (cm.warn > 0) {
+      cm.warn = cm.warn - 1;
+    } else {
+      cm.x = cm.x + cm.vx;
+      cm.y = cm.y + cm.vy;
+      var cdx = cm.x - ship.x;
+      var cdy = cm.y - ship.y;
+      if (Math.sqrt(cdx * cdx + cdy * cdy) < 18) { takeHit(); }
+      if (cm.x < -80 || cm.x > W + 80 || cm.y > H + 80) { comets.splice(c, 1); }
+    }
+    if (state !== "playing") return;
+  }
+}
