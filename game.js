@@ -377,3 +377,37 @@ document.addEventListener("pointerup", function () {
   pointer = null;
 });
 
+// Phase 14: moving rocks, stars and effects
+function moveRock(r) {
+  r.x = r.x + r.vx;
+  r.y = r.y + r.vy;
+  r.angle = r.angle + r.spin;
+  if (r.x < -30)    r.x = W + 30;
+  if (r.x > W + 30) r.x = -30;
+  if (r.y < -30)    r.y = H + 30;
+  if (r.y > H + 30) r.y = -30;
+}
+
+function updateEffects() {
+  if (shake > 0) shake = shake - 1;
+
+  for (var t = 0; t < stars.length; t++) {
+    stars[t].fy = stars[t].fy + stars[t].speed / H;
+    if (stars[t].fy > 1) { stars[t].fy = 0; stars[t].fx = Math.random(); }
+  }
+
+  for (var p = particles.length - 1; p >= 0; p--) {
+    var pa = particles[p];
+    pa.x = pa.x + pa.vx;
+    pa.y = pa.y + pa.vy;
+    pa.life = pa.life - 1;
+    if (pa.life <= 0) particles.splice(p, 1);
+  }
+
+  for (var f = floaters.length - 1; f >= 0; f--) {
+    floaters[f].y = floaters[f].y - 0.8;
+    floaters[f].life = floaters[f].life - 1;
+    if (floaters[f].life <= 0) floaters.splice(f, 1);
+  }
+}
+
