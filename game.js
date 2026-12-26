@@ -277,3 +277,33 @@ function spawnPowerup() {
     phase: Math.random() * 6
   });
 }
+
+// Phase 11: the buttons on each screen
+function getButtons() {
+  if (state === "menu") {
+    return [
+      { x: 60 + ox,  y: 372 + oy, w: 280, h: 52, label: "START GAME", primary: true,
+        action: function () { goToLevel(0); } },
+      { x: 60 + ox,  y: 438 + oy, w: 136, h: 46, label: "LEVEL 1", primary: false,
+        action: function () { goToLevel(0); } },
+      { x: 204 + ox, y: 438 + oy, w: 136, h: 46, label: "LEVEL 2", primary: false,
+        action: function () { goToLevel(1); } }
+    ];
+  }
+  if (state === "won" || state === "lost" || state === "paused") {
+    var text = "RETRY";
+    var act = continueGame;
+    if (state === "won") {
+      text = (level < levels.length - 1) ? "NEXT LEVEL" : "PLAY AGAIN";
+    } else if (state === "paused") {
+      text = "RESUME";
+      act = togglePause;
+    }
+    return [
+      { x: 70 + ox, y: 322 + oy, w: 260, h: 46, label: text, primary: true, action: act },
+      { x: 70 + ox, y: 378 + oy, w: 260, h: 40, label: "MENU", primary: false, action: showMenu }
+    ];
+  }
+  return [];
+}
+
